@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0a0a0b;
+  --color-charcoal: #141416;
+  --color-charcoal-soft: #1c1c20;
+  --color-champagne: #d4af6a;
+  --color-champagne-light: #e7c98f;
+  --color-champagne-muted: #a6894c;
+  --color-ivory: #f5f1e8;
+  --color-ivory-muted: #b8b0a1;
+  --color-hairline: rgba(212, 175, 106, 0.18);
+  --color-hairline-subtle: rgba(245, 241, 232, 0.08);
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0b;
+    color: #f5f1e8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0a0a0b;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4af6a;
+    outline-offset: 2px;
+  }
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 106, 0.48) 50%,
+    transparent 100%
+  );
+}
+
+.ambient-glow {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(212, 175, 106, 0.14) 0%,
+    rgba(212, 175, 106, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.luxury-shadow {
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 106, 0.14);
+}
+
+.luxury-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 106, 0.42);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9), 0 0 28px -12px rgba(212, 175, 106, 0.25);
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSoft 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in {
+    animation: none;
+  }
+
+  .luxury-card-hover,
+  .luxury-card-hover:hover {
+    transition: none;
+    transform: none;
+  }
+}
